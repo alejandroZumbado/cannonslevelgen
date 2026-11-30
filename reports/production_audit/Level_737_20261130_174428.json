@@ -1,0 +1,25 @@
+{
+  "levelNumber": 737,
+  "password": "L9917",
+  "generated_at": "2026-11-30T17:44:28+00:00",
+  "champion_classification": "solved_by_search_only",
+  "champion_difficulty_score": 110.0,
+  "champion_rounds_played": 8,
+  "baseline_won": false,
+  "baseline_rounds_played": 4,
+  "difficulty_tag": "requires_learned_strategy",
+  "needs_drag": true,
+  "pacing": {
+    "filas": 7,
+    "pirates_per_fila": 1.71,
+    "single_pirate_share": 0.43,
+    "late_demand": 1.15,
+    "archetypes": [
+      "crescendo",
+      "tank",
+      "swarm"
+    ],
+    "primary": "crescendo",
+    "problems": []
+  }
+}
