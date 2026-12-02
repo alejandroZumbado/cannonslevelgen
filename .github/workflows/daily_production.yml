@@ -19,7 +19,9 @@ name: CannonsLevelGen Daily Production
 # stays a manual human step regardless — see Cannons/CLAUDE.md.
 on:
   schedule:
-    - cron: '0 6 * * *'   # once daily, 6am UTC
+    # Once daily, 13:02 UTC = 7:02 Costa Rica (UTC-6, no DST); user request 2026-12-02.
+    # GitHub may start scheduled runs late under load (seen hours late), so this is a target, not a guarantee.
+    - cron: '2 13 * * *'
   workflow_dispatch:
 
 permissions:
