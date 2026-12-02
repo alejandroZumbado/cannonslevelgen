@@ -1,0 +1,27 @@
+{
+  "levelNumber": 740,
+  "password": "Q9485",
+  "generated_at": "2026-12-02T00:39:49+00:00",
+  "champion_classification": "solved_by_search_only",
+  "champion_difficulty_score": 119.5,
+  "champion_rounds_played": 9,
+  "baseline_won": false,
+  "baseline_rounds_played": 9,
+  "difficulty_tag": "requires_learned_strategy",
+  "needs_drag": true,
+  "pacing": {
+    "filas": 12,
+    "pirates_per_fila": 2.5,
+    "single_pirate_share": 0.08,
+    "late_demand": 1.01,
+    "archetypes": [
+      "swarm",
+      "burst",
+      "wall",
+      "crescendo",
+      "switch"
+    ],
+    "primary": "swarm",
+    "problems": []
+  }
+}
