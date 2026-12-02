@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import os
+from collections import Counter
 from dataclasses import asdict
 import re
 import sys
@@ -16,7 +17,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 import config
 import incident_log
-from llm import client, audit
+from llm import budget, client, audit
 from llm.budget import BudgetExceeded
 from llm.client import ProviderQuotaExhausted
 from learning.game_rules import GAME_RULES
@@ -52,6 +53,9 @@ DRAG_LEVELS_PER_RUN = int(os.environ.get("DRAG_LEVELS_PER_RUN", 1))
 # run is variety + drag + extreme, never three of one kind.
 EXTREME_LEVELS_PER_RUN = int(os.environ.get("EXTREME_LEVELS_PER_RUN", 1))
 EXTREME_FOCUS = "extreme"
+# slot markers resolved in main() to the least-used archetype at that moment
+VARIETY_SLOT = "variety"
+EXTRA_SLOT = "extra_variety"
 EXTREME_BRIEF = (
     "the level must be EXTREME but winnable: sit right at the LIMITS in the rules (one HP more and no "
     "line of play wins). A strong trained AI must LOSE it while an exhaustive search still finds the "
@@ -69,6 +73,24 @@ DRAG_BRIEF = (
 )
 # needs_drag's spawn-only search is cheap (5 actions/state); two tiers are enough here
 DRAG_CHECK_WIDTHS = (200, 800)
+
+# Archetype cap (2026-12-02): the LLM drifts to "crescendo" whatever it is asked
+# for — 47/91 levels produced since 650 (52%), 12 of the last 15. A candidate
+# whose primary archetype already holds >= ARCHETYPE_CAP_SHARE of the newest
+# RECENT_LEVELS_FOR_VARIETY levels is rejected (local check, before the solver).
+# The last CAP_RELAX_LAST_ATTEMPTS attempts skip the cap: a level of an
+# over-used shape beats producing nothing that slot.
+ARCHETYPE_CAP_SHARE = float(os.environ.get("ARCHETYPE_CAP_SHARE", 0.4))
+CAP_RELAX_LAST_ATTEMPTS = 2
+
+# Spare budget (2026-12-02): a normal run spends ~10-16k of the 180k daily tokens.
+# After the fixed slots, up to EXTRA_VARIETY_LEVELS more variety levels are made
+# (they go to the reserve pool; the campaign is frozen at 500 until Play Store),
+# each only while at least EXTRA_MIN_REMAINING_TOKENS are left: worst case per
+# level is MAX_ATTEMPTS x ~3k = ~24k, and the evening learning cycles
+# (strategy_learner) still need theirs.
+EXTRA_VARIETY_LEVELS = int(os.environ.get("EXTRA_VARIETY_LEVELS", 2))
+EXTRA_MIN_REMAINING_TOKENS = 100_000
 
 # Gate added 2026-09-05: this script only ever validated the ONE level it
 # just generated against the current policy (engine.won) — it never checked
@@ -205,13 +227,16 @@ def _push_to_extreme(level: Level, existing_signatures: set[str], attempt: int) 
 
 
 def generate_one_level(level_number: int, used_passwords: set[str], existing_signatures: set[str],
-                       archetype: str) -> Level | None:
+                       archetype: str, capped: frozenset[str] = frozenset()) -> Level | None:
     """Returns None if every attempt was tried and none was winnable (by the
     learned policy or, failing that, the solver) — a real, expected outcome (see main()), NOT the same thing as
     PolicyLoadError below, which callers should treat as an actual failure
     (there's no point retrying level generation if the policy itself is
     broken) and is deliberately left to propagate rather than being caught
     here.
+
+    `capped` = over-used archetypes (see ARCHETYPE_CAP_SHARE): a candidate whose
+    primary archetype is one of them is retried, except on the last attempts.
 
     `level_number` and `used_passwords` come from level_registry.py scanning
     the REAL Assets/Levels/ contents — don't trust the LLM's own levelNumber
@@ -276,6 +301,17 @@ def generate_one_level(level_number: int, used_passwords: set[str], existing_sig
             audit.record_call(caller="daily_generator", completion=completion, system=system, user=user,
                                outcome={"accepted": False, "reason": "pacing", "attempt": attempt,
                                         "problems": pacing_check.problems})
+            continue
+
+        cap_applies = attempt <= MAX_ATTEMPTS - CAP_RELAX_LAST_ATTEMPTS
+        if cap_applies and pacing_check.primary in capped:
+            others = ", ".join(a for a in pacing.ARCHETYPES if a not in capped)
+            feedback = (f"its shape is '{pacing_check.primary}', already over-used in the campaign. "
+                        f"Build it as one of: {others}")
+            print(f"  attempt {attempt}: archetype '{pacing_check.primary}' over the cap, retrying")
+            audit.record_call(caller="daily_generator", completion=completion, system=system, user=user,
+                               outcome={"accepted": False, "reason": "archetype_cap", "attempt": attempt,
+                                        "primary": pacing_check.primary})
             continue
 
         signature = level.shape_signature()
@@ -349,11 +385,17 @@ def generate_one_level(level_number: int, used_passwords: set[str], existing_sig
         drag_missing = accepted and archetype == DRAG_FOCUS and not needs_drag(level, DRAG_CHECK_WIDTHS)
         if drag_missing:
             accepted = False
+        # Variety slot without drag (2026-12-02): 3/10 variety levels since 711 also
+        # needed a drag, on top of the drag slot — drag share is set by the drag
+        # slot and skill_pass, so a structural-archetype level must not need one.
+        drag_unwanted = accepted and archetype in pacing.ARCHETYPES and needs_drag(level, DRAG_CHECK_WIDTHS)
+        if drag_unwanted:
+            accepted = False
         outcome = {
             "accepted": accepted, "attempt": attempt, "rounds_played": engine.rounds_played,
             "level_password": level.password, "policy_won": engine.won, "solver_won": solver_won,
             "repaired_from": repaired_from, "focus": archetype, "drag_missing": drag_missing,
-            "extreme_missing": extreme_missing,
+            "extreme_missing": extreme_missing, "drag_unwanted": drag_unwanted,
         }
         audit.record_call(caller="daily_generator", completion=completion, system=system, user=user, outcome=outcome)
         if accepted:
@@ -374,6 +416,12 @@ def generate_one_level(level_number: int, used_passwords: set[str], existing_sig
                         "so cannons dropped there in its 3 shots can't kill it; keep the merged damage "
                         "elsewhere so dragging it over is the only answer")
             print(f"  attempt {attempt}: winnable but needs no drag, retrying")
+            continue
+        if drag_unwanted:
+            feedback = ("it can only be won by dragging a placed cannon to another column — this level must be "
+                        "winnable by just dropping new cannons well. Lower the late tall pirate's HP or put it in a "
+                        "column that already had pressure, so cannons built there can handle it")
+            print(f"  attempt {attempt}: variety level needs a drag, retrying")
             continue
         feedback = ("neither the trained AI nor an exhaustive search could win it — too hard. Keep the "
                     "same idea but lower the single hardest spike (one HP, or one pirate in the densest round)")
@@ -430,11 +478,9 @@ def _benched_archetypes() -> set[str]:
     return benched
 
 
-def _pick_archetype() -> str:
-    """Least-represented archetype among the newest levels (Assets/Levels +
-    pending incoming drops), so consecutive days don't keep producing the same
-    kind of level. Benched archetypes (see above) are skipped unless every one
-    is benched. Falls back to the first archetype if nothing can be read."""
+def _recent_levels() -> list[Level]:
+    """The newest RECENT_LEVELS_FOR_VARIETY levels: Assets/Levels + pending
+    incoming drops (this run's own levels included: _publish_level writes there)."""
     levels = []
     assets_dir = config.CANNONS_REPO / "Assets" / "Levels"
     if assets_dir.exists():
@@ -444,7 +490,21 @@ def _pick_archetype() -> str:
             levels.append(Level.load(json_file))
         except (ValueError, KeyError) as e:
             print(f"  variety: skipping unreadable {json_file.name} ({e})")
-    recent = sorted(levels, key=lambda lv: lv.levelNumber)[-RECENT_LEVELS_FOR_VARIETY:]
+    return sorted(levels, key=lambda lv: lv.levelNumber)[-RECENT_LEVELS_FOR_VARIETY:]
+
+
+def _capped_archetypes(recent: list[Level]) -> frozenset[str]:
+    """Archetypes holding >= ARCHETYPE_CAP_SHARE of `recent` (see the cap note above)."""
+    if not recent:
+        return frozenset()
+    counts = Counter(pacing.primary_archetype(lv) for lv in recent)
+    return frozenset(a for a, n in counts.items() if a and n / len(recent) >= ARCHETYPE_CAP_SHARE)
+
+
+def _pick_archetype(recent: list[Level]) -> str:
+    """Least-represented archetype among `recent`, so consecutive days don't keep
+    producing the same kind of level. Benched archetypes (see above) are skipped
+    unless every one is benched. Falls back to the first archetype if `recent` is empty."""
     benched = _benched_archetypes()
     candidates = [a for a in pacing.ARCHETYPES if a not in benched] or None  # None = all
     if benched:
@@ -531,13 +591,27 @@ def main() -> int:
                   f"a level today. This is a healthy no-op (learning phase still improving the "
                   f"policy), not an incident.")
         else:
-            # variety level first (unchanged behavior), then the drag levels
-            archetype = _pick_archetype()
-            focuses = [archetype] + [DRAG_FOCUS] * DRAG_LEVELS_PER_RUN + [EXTREME_FOCUS] * EXTREME_LEVELS_PER_RUN
+            # variety level first (unchanged behavior), then drag, extreme, then the
+            # spare-budget variety levels. VARIETY is resolved per slot so each
+            # one sees the levels this run already published.
+            focuses = ([VARIETY_SLOT] + [DRAG_FOCUS] * DRAG_LEVELS_PER_RUN
+                       + [EXTREME_FOCUS] * EXTREME_LEVELS_PER_RUN + [EXTRA_SLOT] * EXTRA_VARIETY_LEVELS)
             for focus in focuses:
+                if focus == EXTRA_SLOT:
+                    left = budget.remaining_tokens()
+                    if left < EXTRA_MIN_REMAINING_TOKENS:
+                        print(f"spare budget: {left} tokens left (< {EXTRA_MIN_REMAINING_TOKENS}), no extra level")
+                        break
+                    print(f"spare budget: {left} tokens left, making an extra variety level")
+                recent = _recent_levels()
+                capped = _capped_archetypes(recent)
+                if capped:
+                    print(f"  archetype cap: {sorted(capped)} at >= {ARCHETYPE_CAP_SHARE:.0%} of the newest {len(recent)}")
+                if focus in (VARIETY_SLOT, EXTRA_SLOT):
+                    focus = _pick_archetype(recent)
                 brief = {DRAG_FOCUS: DRAG_BRIEF, EXTREME_FOCUS: EXTREME_BRIEF}.get(focus) or pacing.ARCHETYPES[focus]
                 print(f"target for level {level_number}: {focus} ({brief})")
-                level = generate_one_level(level_number, used_passwords, existing_signatures, focus)
+                level = generate_one_level(level_number, used_passwords, existing_signatures, focus, capped)
                 if focus in pacing.ARCHETYPES:  # the bench only tracks structural archetypes
                     _record_archetype_result(focus, produced=level is not None)
                 if level is None:
