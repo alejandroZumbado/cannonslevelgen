@@ -1,0 +1,24 @@
+{
+  "levelNumber": 745,
+  "password": "C7613",
+  "generated_at": "2026-12-03T15:53:17+00:00",
+  "champion_classification": "champion_win",
+  "champion_difficulty_score": 11.4,
+  "champion_rounds_played": 7,
+  "baseline_won": false,
+  "baseline_rounds_played": 4,
+  "difficulty_tag": "requires_learned_strategy",
+  "needs_drag": false,
+  "pacing": {
+    "filas": 5,
+    "pirates_per_fila": 2.0,
+    "single_pirate_share": 0.2,
+    "late_demand": 1.4,
+    "archetypes": [
+      "swarm",
+      "switch"
+    ],
+    "primary": "swarm",
+    "problems": []
+  }
+}
