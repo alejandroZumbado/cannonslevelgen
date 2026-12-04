@@ -1,0 +1,26 @@
+{
+  "levelNumber": 746,
+  "password": "C9228",
+  "generated_at": "2026-12-04T21:28:20+00:00",
+  "champion_classification": "champion_win",
+  "champion_difficulty_score": 16.26,
+  "champion_rounds_played": 11,
+  "baseline_won": false,
+  "baseline_rounds_played": 8,
+  "difficulty_tag": "requires_learned_strategy",
+  "needs_drag": false,
+  "pacing": {
+    "filas": 9,
+    "pirates_per_fila": 2.67,
+    "single_pirate_share": 0.22,
+    "late_demand": 1.54,
+    "archetypes": [
+      "burst",
+      "crescendo",
+      "wall",
+      "swarm"
+    ],
+    "primary": "burst",
+    "problems": []
+  }
+}
