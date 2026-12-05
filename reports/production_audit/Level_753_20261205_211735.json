@@ -1,0 +1,25 @@
+{
+  "levelNumber": 753,
+  "password": "T5091",
+  "generated_at": "2026-12-05T21:17:35+00:00",
+  "champion_classification": "solved_by_search_only",
+  "champion_difficulty_score": 109.0,
+  "champion_rounds_played": 7,
+  "baseline_won": false,
+  "baseline_rounds_played": 7,
+  "difficulty_tag": "requires_learned_strategy",
+  "needs_drag": true,
+  "pacing": {
+    "filas": 7,
+    "pirates_per_fila": 1.71,
+    "single_pirate_share": 0.43,
+    "late_demand": 1.25,
+    "archetypes": [
+      "crescendo",
+      "wall",
+      "tank"
+    ],
+    "primary": "crescendo",
+    "problems": []
+  }
+}
