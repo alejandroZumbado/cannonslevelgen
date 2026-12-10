@@ -1,0 +1,25 @@
+{
+  "levelNumber": 773,
+  "password": "A1503",
+  "generated_at": "2026-12-10T04:05:40+00:00",
+  "champion_classification": "solved_by_search_only",
+  "champion_difficulty_score": 107.0,
+  "champion_rounds_played": 7,
+  "baseline_won": false,
+  "baseline_rounds_played": 7,
+  "difficulty_tag": "requires_learned_strategy",
+  "needs_drag": false,
+  "pacing": {
+    "filas": 5,
+    "pirates_per_fila": 1.6,
+    "single_pirate_share": 0.4,
+    "late_demand": 1.6,
+    "archetypes": [
+      "wall",
+      "crescendo",
+      "switch"
+    ],
+    "primary": "wall",
+    "problems": []
+  }
+}
