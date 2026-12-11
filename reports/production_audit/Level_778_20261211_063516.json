@@ -1,0 +1,24 @@
+{
+  "levelNumber": 778,
+  "password": "Y2012",
+  "generated_at": "2026-12-11T06:35:16+00:00",
+  "champion_classification": "solved_by_search_only",
+  "champion_difficulty_score": 110.5,
+  "champion_rounds_played": 6,
+  "baseline_won": false,
+  "baseline_rounds_played": 6,
+  "difficulty_tag": "requires_learned_strategy",
+  "needs_drag": false,
+  "pacing": {
+    "filas": 6,
+    "pirates_per_fila": 3.0,
+    "single_pirate_share": 0.0,
+    "late_demand": 1.75,
+    "archetypes": [
+      "swarm",
+      "wall"
+    ],
+    "primary": "swarm",
+    "problems": []
+  }
+}

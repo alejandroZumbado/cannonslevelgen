@@ -1,0 +1,27 @@
+{
+  "levelNumber": 779,
+  "password": "R3943",
+  "generated_at": "2026-12-11T06:35:42+00:00",
+  "champion_classification": "champion_win",
+  "champion_difficulty_score": 17.1,
+  "champion_rounds_played": 11,
+  "baseline_won": false,
+  "baseline_rounds_played": 8,
+  "difficulty_tag": "requires_learned_strategy",
+  "needs_drag": false,
+  "pacing": {
+    "filas": 10,
+    "pirates_per_fila": 2.6,
+    "single_pirate_share": 0.4,
+    "late_demand": 1.05,
+    "archetypes": [
+      "switch",
+      "burst",
+      "wall",
+      "swarm",
+      "crescendo"
+    ],
+    "primary": "switch",
+    "problems": []
+  }
+}
