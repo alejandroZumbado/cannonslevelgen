@@ -1,0 +1,25 @@
+{
+  "levelNumber": 786,
+  "password": "H4117",
+  "generated_at": "2026-12-13T05:10:56+00:00",
+  "champion_classification": "champion_win",
+  "champion_difficulty_score": 13.2,
+  "champion_rounds_played": 10,
+  "baseline_won": false,
+  "baseline_rounds_played": 6,
+  "difficulty_tag": "requires_learned_strategy",
+  "needs_drag": false,
+  "pacing": {
+    "filas": 8,
+    "pirates_per_fila": 1.75,
+    "single_pirate_share": 0.5,
+    "late_demand": 0.87,
+    "archetypes": [
+      "wall",
+      "burst",
+      "swarm"
+    ],
+    "primary": "wall",
+    "problems": []
+  }
+}
