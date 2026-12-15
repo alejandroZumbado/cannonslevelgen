@@ -1,0 +1,25 @@
+{
+  "levelNumber": 800,
+  "password": "Y7510",
+  "generated_at": "2026-12-15T10:52:19+00:00",
+  "champion_classification": "champion_win",
+  "champion_difficulty_score": 12.77,
+  "champion_rounds_played": 7,
+  "baseline_won": false,
+  "baseline_rounds_played": 4,
+  "difficulty_tag": "requires_learned_strategy",
+  "needs_drag": false,
+  "pacing": {
+    "filas": 6,
+    "pirates_per_fila": 1.83,
+    "single_pirate_share": 0.5,
+    "late_demand": 1.38,
+    "archetypes": [
+      "burst",
+      "swarm",
+      "wall"
+    ],
+    "primary": "burst",
+    "problems": []
+  }
+}

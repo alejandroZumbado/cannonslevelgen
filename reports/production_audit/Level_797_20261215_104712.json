@@ -1,0 +1,25 @@
+{
+  "levelNumber": 797,
+  "password": "J7659",
+  "generated_at": "2026-12-15T10:47:12+00:00",
+  "champion_classification": "champion_win",
+  "champion_difficulty_score": 17.13,
+  "champion_rounds_played": 13,
+  "baseline_won": false,
+  "baseline_rounds_played": 7,
+  "difficulty_tag": "requires_learned_strategy",
+  "needs_drag": true,
+  "pacing": {
+    "filas": 12,
+    "pirates_per_fila": 1.83,
+    "single_pirate_share": 0.17,
+    "late_demand": 0.7,
+    "archetypes": [
+      "switch",
+      "wall",
+      "swarm"
+    ],
+    "primary": "switch",
+    "problems": []
+  }
+}
