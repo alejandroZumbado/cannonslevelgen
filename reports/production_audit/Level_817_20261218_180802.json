@@ -1,0 +1,26 @@
+{
+  "levelNumber": 817,
+  "password": "G2957",
+  "generated_at": "2026-12-18T18:08:02+00:00",
+  "champion_classification": "solved_by_search_only",
+  "champion_difficulty_score": 109.5,
+  "champion_rounds_played": 5,
+  "baseline_won": false,
+  "baseline_rounds_played": 5,
+  "difficulty_tag": "requires_learned_strategy",
+  "needs_drag": false,
+  "pacing": {
+    "filas": 5,
+    "pirates_per_fila": 3.2,
+    "single_pirate_share": 0.2,
+    "late_demand": 2.4,
+    "archetypes": [
+      "swarm",
+      "crescendo",
+      "wall",
+      "burst"
+    ],
+    "primary": "swarm",
+    "problems": []
+  }
+}
