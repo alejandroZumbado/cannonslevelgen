@@ -1,0 +1,24 @@
+{
+  "levelNumber": 832,
+  "password": "D1625",
+  "generated_at": "2026-12-21T21:39:03+00:00",
+  "champion_classification": "solved_by_search_only",
+  "champion_difficulty_score": 112.5,
+  "champion_rounds_played": 11,
+  "baseline_won": false,
+  "baseline_rounds_played": 5,
+  "difficulty_tag": "requires_learned_strategy",
+  "needs_drag": true,
+  "pacing": {
+    "filas": 9,
+    "pirates_per_fila": 1.67,
+    "single_pirate_share": 0.44,
+    "late_demand": 0.79,
+    "archetypes": [
+      "wall",
+      "tank"
+    ],
+    "primary": "wall",
+    "problems": []
+  }
+}
