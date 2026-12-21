@@ -1,12 +1,12 @@
 # Release gate — HOLD
 
-_2026-12-19T17:20:01+00:00_
+_2026-12-21T23:41:20+00:00_
 
 ## HOLD
 - [batches] nothing new to ship since the last deploy
 
 ## Warnings
-- [live] live WebGL built 2026-12-12 19:05 but levels changed 2026-12-19 11:15 — site serves the old campaign
+- [live] live WebGL built 2026-12-19 11:23 but levels changed 2026-12-21 17:40 — site serves the old campaign
 
 ## levels
 ```json
@@ -27,7 +27,7 @@ _2026-12-19T17:20:01+00:00_
  "current": 500,
  "new": 0,
  "moved_positions": 0,
- "deployed_at": "2026-12-13T01:05:07+00:00",
+ "deployed_at": "2026-12-19T17:23:08+00:00",
  "snapshot_derived": false
 }
 ```
@@ -40,8 +40,8 @@ null
 ## build
 ```json
 {
- "built_at": "2026-12-12T19:05:00-06:00",
- "levels_changed_at": "2026-12-19T11:15:46-06:00",
+ "built_at": "2026-12-19T11:23:01-06:00",
+ "levels_changed_at": "2026-12-21T17:40:10-06:00",
  "stale": true
 }
 ```
@@ -54,11 +54,11 @@ null
 ## forecast
 ```json
 {
- "daily_levels_last_days": 64,
+ "daily_levels_last_days": 59,
  "days": 14,
- "expected_next_week": 32.0,
- "reserve_levels": 316,
- "reserve_pacing_ok": 315,
+ "expected_next_week": 29.5,
+ "reserve_levels": 326,
+ "reserve_pacing_ok": 325,
  "weeks_to_next_batch_from_daily_bot": 0.0
 }
 ```
