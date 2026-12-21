@@ -1,0 +1,27 @@
+{
+  "levelNumber": 827,
+  "password": "R2204",
+  "generated_at": "2026-12-20T17:45:05+00:00",
+  "champion_classification": "solved_by_search_only",
+  "champion_difficulty_score": 121.5,
+  "champion_rounds_played": 9,
+  "baseline_won": false,
+  "baseline_rounds_played": 13,
+  "difficulty_tag": "requires_learned_strategy",
+  "needs_drag": true,
+  "pacing": {
+    "filas": 11,
+    "pirates_per_fila": 3.09,
+    "single_pirate_share": 0.18,
+    "late_demand": 1.37,
+    "archetypes": [
+      "crescendo",
+      "wall",
+      "swarm",
+      "burst",
+      "switch"
+    ],
+    "primary": "crescendo",
+    "problems": []
+  }
+}
