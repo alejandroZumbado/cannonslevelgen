@@ -1,0 +1,23 @@
+{
+  "levelNumber": 842,
+  "password": "K4837",
+  "generated_at": "2026-12-23T19:34:57+00:00",
+  "champion_classification": "solved_by_search_only",
+  "champion_difficulty_score": 107.5,
+  "champion_rounds_played": 8,
+  "baseline_won": false,
+  "baseline_rounds_played": 3,
+  "difficulty_tag": "requires_learned_strategy",
+  "needs_drag": true,
+  "pacing": {
+    "filas": 6,
+    "pirates_per_fila": 1.5,
+    "single_pirate_share": 0.5,
+    "late_demand": 1.0,
+    "archetypes": [
+      "wall"
+    ],
+    "primary": "wall",
+    "problems": []
+  }
+}
