@@ -1,0 +1,26 @@
+{
+  "levelNumber": 861,
+  "password": "V6249",
+  "generated_at": "2026-12-27T18:29:10+00:00",
+  "champion_classification": "champion_win",
+  "champion_difficulty_score": 13.03,
+  "champion_rounds_played": 8,
+  "baseline_won": false,
+  "baseline_rounds_played": 7,
+  "difficulty_tag": "requires_learned_strategy",
+  "needs_drag": true,
+  "pacing": {
+    "filas": 6,
+    "pirates_per_fila": 2.0,
+    "single_pirate_share": 0.5,
+    "late_demand": 1.98,
+    "archetypes": [
+      "crescendo",
+      "wall",
+      "swarm",
+      "tank"
+    ],
+    "primary": "crescendo",
+    "problems": []
+  }
+}
