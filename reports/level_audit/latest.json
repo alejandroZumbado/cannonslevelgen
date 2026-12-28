@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T17:53:11+00:00",
+  "generated_at": "2026-12-28T18:55:00+00:00",
   "policy_name": "kill_priority_two_step_lookahead_fixed_plus_next_kill_better_coverage_reserve",
   "policy_source_chars": 8946,
   "escalation_beam_widths": [
@@ -8,11 +8,11 @@
     3000
   ],
   "max_rounds": 60,
-  "total_levels": 816,
-  "elapsed_seconds": 517.0,
+  "total_levels": 831,
+  "elapsed_seconds": 487.8,
   "counts": {
-    "champion_win": 709,
-    "solved_by_search_only": 106,
+    "champion_win": 721,
+    "solved_by_search_only": 109,
     "no_win_found": 1
   },
   "levels": [
@@ -47,6 +47,22 @@
       "solver_total_nodes": 60838,
       "solver_pirates_remaining": 0,
       "difficulty_score": 122.5
+    },
+    {
+      "levelNumber": 827,
+      "password": "R2204",
+      "isHard": true,
+      "classification": "solved_by_search_only",
+      "champion_won": false,
+      "champion_rounds_played": 9,
+      "champion_max_position_reached": 3,
+      "solver_ran": true,
+      "solver_won": true,
+      "solver_rounds_played": 13,
+      "solver_beam_width_used": 200,
+      "solver_total_nodes": 34633,
+      "solver_pirates_remaining": 0,
+      "difficulty_score": 121.5
     },
     {
       "levelNumber": 740,
@@ -285,6 +301,22 @@
       "solver_rounds_played": 13,
       "solver_beam_width_used": 200,
       "solver_total_nodes": 10843,
+      "solver_pirates_remaining": 0,
+      "difficulty_score": 115.5
+    },
+    {
+      "levelNumber": 822,
+      "password": "B1234",
+      "isHard": true,
+      "classification": "solved_by_search_only",
+      "champion_won": false,
+      "champion_rounds_played": 11,
+      "champion_max_position_reached": 3,
+      "solver_ran": true,
+      "solver_won": true,
+      "solver_rounds_played": 12,
+      "solver_beam_width_used": 200,
+      "solver_total_nodes": 35011,
       "solver_pirates_remaining": 0,
       "difficulty_score": 115.5
     },
@@ -957,6 +989,22 @@
       "solver_rounds_played": 10,
       "solver_beam_width_used": 200,
       "solver_total_nodes": 14051,
+      "solver_pirates_remaining": 0,
+      "difficulty_score": 112.5
+    },
+    {
+      "levelNumber": 832,
+      "password": "D1625",
+      "isHard": true,
+      "classification": "solved_by_search_only",
+      "champion_won": false,
+      "champion_rounds_played": 11,
+      "champion_max_position_reached": 3,
+      "solver_ran": true,
+      "solver_won": true,
+      "solver_rounds_played": 11,
+      "solver_beam_width_used": 200,
+      "solver_total_nodes": 4483,
       "solver_pirates_remaining": 0,
       "difficulty_score": 112.5
     },
@@ -2209,6 +2257,22 @@
       "difficulty_score": 17.7
     },
     {
+      "levelNumber": 826,
+      "password": "H5811",
+      "isHard": true,
+      "classification": "champion_win",
+      "champion_won": true,
+      "champion_rounds_played": 10,
+      "champion_max_position_reached": 2,
+      "solver_ran": false,
+      "solver_won": null,
+      "solver_rounds_played": null,
+      "solver_beam_width_used": null,
+      "solver_total_nodes": null,
+      "solver_pirates_remaining": null,
+      "difficulty_score": 17.7
+    },
+    {
       "levelNumber": 724,
       "password": "F6334",
       "isHard": true,
@@ -2751,6 +2815,22 @@
       "solver_total_nodes": null,
       "solver_pirates_remaining": null,
       "difficulty_score": 16.73
+    },
+    {
+      "levelNumber": 825,
+      "password": "E9376",
+      "isHard": true,
+      "classification": "champion_win",
+      "champion_won": true,
+      "champion_rounds_played": 12,
+      "champion_max_position_reached": 2,
+      "solver_ran": false,
+      "solver_won": null,
+      "solver_rounds_played": null,
+      "solver_beam_width_used": null,
+      "solver_total_nodes": null,
+      "solver_pirates_remaining": null,
+      "difficulty_score": 16.6
     },
     {
       "levelNumber": 422,
@@ -7889,6 +7969,22 @@
       "difficulty_score": 14.1
     },
     {
+      "levelNumber": 824,
+      "password": "S0504",
+      "isHard": true,
+      "classification": "champion_win",
+      "champion_won": true,
+      "champion_rounds_played": 10,
+      "champion_max_position_reached": 2,
+      "solver_ran": false,
+      "solver_won": null,
+      "solver_rounds_played": null,
+      "solver_beam_width_used": null,
+      "solver_total_nodes": null,
+      "solver_pirates_remaining": null,
+      "difficulty_score": 14.08
+    },
+    {
       "levelNumber": 657,
       "password": "F5528",
       "isHard": true,
@@ -8433,6 +8529,22 @@
       "difficulty_score": 13.63
     },
     {
+      "levelNumber": 821,
+      "password": "I8547",
+      "isHard": true,
+      "classification": "champion_win",
+      "champion_won": true,
+      "champion_rounds_played": 8,
+      "champion_max_position_reached": 2,
+      "solver_ran": false,
+      "solver_won": null,
+      "solver_rounds_played": null,
+      "solver_beam_width_used": null,
+      "solver_total_nodes": null,
+      "solver_pirates_remaining": null,
+      "difficulty_score": 13.63
+    },
+    {
       "levelNumber": 34,
       "password": "G2029",
       "isHard": false,
@@ -8499,6 +8611,38 @@
     {
       "levelNumber": 642,
       "password": "V9561",
+      "isHard": true,
+      "classification": "champion_win",
+      "champion_won": true,
+      "champion_rounds_played": 10,
+      "champion_max_position_reached": 2,
+      "solver_ran": false,
+      "solver_won": null,
+      "solver_rounds_played": null,
+      "solver_beam_width_used": null,
+      "solver_total_nodes": null,
+      "solver_pirates_remaining": null,
+      "difficulty_score": 13.5
+    },
+    {
+      "levelNumber": 823,
+      "password": "L8163",
+      "isHard": true,
+      "classification": "champion_win",
+      "champion_won": true,
+      "champion_rounds_played": 10,
+      "champion_max_position_reached": 2,
+      "solver_ran": false,
+      "solver_won": null,
+      "solver_rounds_played": null,
+      "solver_beam_width_used": null,
+      "solver_total_nodes": null,
+      "solver_pirates_remaining": null,
+      "difficulty_score": 13.5
+    },
+    {
+      "levelNumber": 831,
+      "password": "Y3277",
       "isHard": true,
       "classification": "champion_win",
       "champion_won": true,
@@ -8723,6 +8867,22 @@
     {
       "levelNumber": 630,
       "password": "V2580",
+      "isHard": true,
+      "classification": "champion_win",
+      "champion_won": true,
+      "champion_rounds_played": 8,
+      "champion_max_position_reached": 2,
+      "solver_ran": false,
+      "solver_won": null,
+      "solver_rounds_played": null,
+      "solver_beam_width_used": null,
+      "solver_total_nodes": null,
+      "solver_pirates_remaining": null,
+      "difficulty_score": 13.33
+    },
+    {
+      "levelNumber": 834,
+      "password": "N5804",
       "isHard": true,
       "classification": "champion_win",
       "champion_won": true,
@@ -9059,6 +9219,22 @@
     {
       "levelNumber": 633,
       "password": "U2019",
+      "isHard": true,
+      "classification": "champion_win",
+      "champion_won": true,
+      "champion_rounds_played": 8,
+      "champion_max_position_reached": 2,
+      "solver_ran": false,
+      "solver_won": null,
+      "solver_rounds_played": null,
+      "solver_beam_width_used": null,
+      "solver_total_nodes": null,
+      "solver_pirates_remaining": null,
+      "difficulty_score": 13.11
+    },
+    {
+      "levelNumber": 830,
+      "password": "Q9892",
       "isHard": true,
       "classification": "champion_win",
       "champion_won": true,
@@ -9697,6 +9873,22 @@
       "difficulty_score": 12.51
     },
     {
+      "levelNumber": 829,
+      "password": "U7763",
+      "isHard": true,
+      "classification": "champion_win",
+      "champion_won": true,
+      "champion_rounds_played": 8,
+      "champion_max_position_reached": 2,
+      "solver_ran": false,
+      "solver_won": null,
+      "solver_rounds_played": null,
+      "solver_beam_width_used": null,
+      "solver_total_nodes": null,
+      "solver_pirates_remaining": null,
+      "difficulty_score": 12.51
+    },
+    {
       "levelNumber": 55,
       "password": "V8460",
       "isHard": false,
@@ -9907,6 +10099,22 @@
     {
       "levelNumber": 810,
       "password": "P9393",
+      "isHard": true,
+      "classification": "champion_win",
+      "champion_won": true,
+      "champion_rounds_played": 8,
+      "champion_max_position_reached": 2,
+      "solver_ran": false,
+      "solver_won": null,
+      "solver_rounds_played": null,
+      "solver_beam_width_used": null,
+      "solver_total_nodes": null,
+      "solver_pirates_remaining": null,
+      "difficulty_score": 12.43
+    },
+    {
+      "levelNumber": 833,
+      "password": "H3991",
       "isHard": true,
       "classification": "champion_win",
       "champion_won": true,
@@ -10212,6 +10420,22 @@
       "levelNumber": 547,
       "password": "U2863",
       "isHard": false,
+      "classification": "champion_win",
+      "champion_won": true,
+      "champion_rounds_played": 8,
+      "champion_max_position_reached": 2,
+      "solver_ran": false,
+      "solver_won": null,
+      "solver_rounds_played": null,
+      "solver_beam_width_used": null,
+      "solver_total_nodes": null,
+      "solver_pirates_remaining": null,
+      "difficulty_score": 12.13
+    },
+    {
+      "levelNumber": 828,
+      "password": "S8054",
+      "isHard": true,
       "classification": "champion_win",
       "champion_won": true,
       "champion_rounds_played": 8,
@@ -11411,6 +11635,22 @@
     {
       "levelNumber": 754,
       "password": "E8655",
+      "isHard": true,
+      "classification": "champion_win",
+      "champion_won": true,
+      "champion_rounds_played": 8,
+      "champion_max_position_reached": 2,
+      "solver_ran": false,
+      "solver_won": null,
+      "solver_rounds_played": null,
+      "solver_beam_width_used": null,
+      "solver_total_nodes": null,
+      "solver_pirates_remaining": null,
+      "difficulty_score": 11.23
+    },
+    {
+      "levelNumber": 820,
+      "password": "H2491",
       "isHard": true,
       "classification": "champion_win",
       "champion_won": true,
@@ -13075,15 +13315,15 @@
   ],
   "comparison_to_previous_run": {
     "has_previous": true,
-    "previous_generated_at": "2026-12-15T04:49:08+00:00",
+    "previous_generated_at": "2026-12-21T17:53:11+00:00",
     "previous_counts": {
-      "champion_win": 686,
-      "solved_by_search_only": 100,
+      "champion_win": 709,
+      "solved_by_search_only": 106,
       "no_win_found": 1
     },
     "current_counts": {
-      "champion_win": 709,
-      "solved_by_search_only": 106,
+      "champion_win": 721,
+      "solved_by_search_only": 109,
       "no_win_found": 1
     },
     "newly_champion_win": [],
