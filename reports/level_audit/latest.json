@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T00:17:27+00:00",
+  "generated_at": "2026-12-29T00:26:27+00:00",
   "policy_name": "kill_priority_two_step_lookahead_fixed_plus_next_kill_better_coverage_reserve",
   "policy_source_chars": 8946,
   "escalation_beam_widths": [
@@ -9,7 +9,7 @@
   ],
   "max_rounds": 60,
   "total_levels": 831,
-  "elapsed_seconds": 652.9,
+  "elapsed_seconds": 328.7,
   "counts": {
     "champion_win": 721,
     "solved_by_search_only": 109,
@@ -13315,7 +13315,7 @@
   ],
   "comparison_to_previous_run": {
     "has_previous": true,
-    "previous_generated_at": "2026-12-28T18:55:00+00:00",
+    "previous_generated_at": "2026-12-29T00:17:27+00:00",
     "previous_counts": {
       "champion_win": 721,
       "solved_by_search_only": 109,
