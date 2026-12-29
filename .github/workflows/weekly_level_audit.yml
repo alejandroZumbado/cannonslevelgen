@@ -9,8 +9,8 @@ name: CannonsLevelGen Weekly Level Audit
 # learning (sim/benchmark.py), which this audit never touches.
 #
 # Read-only against `cannons` (only clones it to read Assets/Levels/*.asset)
-# — never pushes there, unlike daily_production.yml. Public repo, so the
-# default GITHUB_TOKEN is enough for checkout, no CANNONS_PUSH_TOKEN needed.
+# — never pushes there, unlike daily_production.yml. `cannons` is private, so
+# checkout needs CANNONS_PUSH_TOKEN (the default GITHUB_TOKEN can't read it).
 #
 # Runs weekly on purpose, not daily: the champion policy only changes when
 # strategy_learner promotes a new one (irregular, sometimes days apart — see
@@ -55,6 +55,10 @@ jobs:
           repository: alejandroZumbado/cannons
           fetch-depth: 1
           path: cannons_checkout
+          # `cannons` is private (Unity Asset Store art can't be public): the
+          # default GITHUB_TOKEN only reads this repo, so checkout would fail.
+          token: ${{ secrets.CANNONS_PUSH_TOKEN }}
+          persist-credentials: false  # read-only job: don't leave the push token on disk
 
       - name: Set up Python
         uses: actions/setup-python@v6

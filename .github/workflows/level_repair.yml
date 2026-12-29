@@ -54,6 +54,10 @@ jobs:
           repository: alejandroZumbado/cannons
           fetch-depth: 1
           path: cannons_checkout
+          # `cannons` is private (Unity Asset Store art can't be public): the
+          # default GITHUB_TOKEN only reads this repo, so checkout would fail.
+          token: ${{ secrets.CANNONS_PUSH_TOKEN }}
+          persist-credentials: false  # read-only job: don't leave the push token on disk
 
       - name: Set up Python
         uses: actions/setup-python@v6
