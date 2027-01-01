@@ -1,0 +1,27 @@
+{
+  "levelNumber": 885,
+  "password": "P5391",
+  "generated_at": "2027-01-01T20:48:39+00:00",
+  "champion_classification": "champion_win",
+  "champion_difficulty_score": 15.06,
+  "champion_rounds_played": 11,
+  "baseline_won": false,
+  "baseline_rounds_played": 8,
+  "difficulty_tag": "requires_learned_strategy",
+  "needs_drag": false,
+  "pacing": {
+    "filas": 9,
+    "pirates_per_fila": 2.22,
+    "single_pirate_share": 0.33,
+    "late_demand": 1.54,
+    "archetypes": [
+      "burst",
+      "switch",
+      "crescendo",
+      "wall",
+      "swarm"
+    ],
+    "primary": "burst",
+    "problems": []
+  }
+}
